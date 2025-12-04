@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home & Garden - MarketPlace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>MarketPlace</span>
+            </a>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search home items...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="header-icons">
+                <a href="user.html" id="userIcon"><i class="fas fa-user"></i></a>
+                <a href="#" id="wishlistIcon"><i class="fas fa-heart"></i></a>
+                <a href="#" id="cartIcon" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+        
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="clothing.html">Clothing & Fashion</a></li>
+                    <li><a href="electronics.html">Electronics</a></li>
+                    <li><a href="home-garden.html" class="active">Home & Garden</a></li>
+                    <li><a href="beauty.html">Beauty & Health</a></li>
+                    <li><a href="sports.html">Sports & Outdoors</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="category-banner" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1615529182904-14819c35db37?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'); background-size: cover;">
+        <div class="container">
+            <h1>Home & Garden</h1>
+            <p>Create your perfect living space</p>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="category-description">
+                <p>Discover furniture, decor, and everything you need to make your house a home. From living room sets to garden tools, we have it all.</p>
+            </div>
+            
+            <div class="products-grid" id="homeGardenProductsGrid">
+                <!-- Home & Garden products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <section class="category-features">
+        <div class="container">
+            <h2 class="section-title">Why Shop Home & Garden With Us?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Free Shipping</h3>
+                    <p>On orders over $99</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-undo"></i>
+                    <h3>Easy Returns</h3>
+                    <p>30-day return policy</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-couch"></i>
+                    <h3>Assembly Service</h3>
+                    <p>Available for furniture</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Warranty</h3>
+                    <p>1-year on all items</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>MarketPlace</h3>
+                    <p>Create your dream home with our collection.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Home Categories</h3>
+                    <ul>
+                        <li><a href="#">Furniture</a></li>
+                        <li><a href="#">Decor</a></li>
+                        <li><a href="#">Kitchen</a></li>
+                        <li><a href="#">Garden</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Assembly</a></li>
+                        <li><a href="#">Delivery</a></li>
+                        <li><a href="#">Design Consultation</a></li>
+                        <li><a href="#">Warranty Claims</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MarketPlace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h3>Your Shopping Cart</h3>
+                <button class="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="products.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const homeGardenProducts = getProductsByCategory('home-garden');
+            const productsGrid = document.getElementById('homeGardenProductsGrid');
+            
+            homeGardenProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+        });
+    </script>
+</body>
+</html>
+    <!-- Footer (same as index.html) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>MarketPlace</h3>
+                    <p>Your one-stop shop for everything you need.</p>

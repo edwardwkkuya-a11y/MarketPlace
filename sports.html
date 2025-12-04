@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports & Outdoors - MarketPlace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets.css">
+    <style>
+        /* Sports Page Specific Styles */
+        .sports-banner {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: var(--border-radius);
+        }
+        
+        .sports-banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .sports-banner p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        
+        /* Sports Quiz Section */
+        .sports-quiz-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+        }
+        
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .quiz-title {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .quiz-subtitle {
+            font-size: 18px;
+            color: var(--gray-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .sports-quiz-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .sports-quiz-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 20px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .sports-quiz-btn:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.1);
+        }
+        
+        .sports-quiz-btn.active {
+            border-color: var(--accent-color);
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+        
+        .sports-quiz-btn.active .sports-quiz-icon i {
+            color: white;
+        }
+        
+        .sports-quiz-btn.active .sports-quiz-text,
+        .sports-quiz-btn.active .sports-quiz-desc {
+            color: white;
+        }
+        
+        .sports-quiz-icon {
+            width: 70px;
+            height: 70px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .sports-quiz-btn:hover .sports-quiz-icon {
+            transform: scale(1.1);
+            background: #fde68a;
+        }
+        
+        .sports-quiz-icon i {
+            font-size: 30px;
+            color: var(--accent-color);
+        }
+        
+        .sports-quiz-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+        }
+        
+        .sports-quiz-desc {
+            font-size: 14px;
+            color: var(--gray-color);
+        }
+        
+        .quiz-results {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .results-title {
+            font-size: 28px;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .result-product {
+            background: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .result-product:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .result-product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .result-product-info {
+            padding: 20px;
+        }
+        
+        .result-product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .result-product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: #d97706;
+        }
+        
+        /* Sports Categories Section */
+        .sports-categories {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .sports-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .sports-category-card {
+            background: var(--light-color);
+            padding: 30px 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .sports-category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sports-category-icon {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .sports-category-card h3 {
+            margin-bottom: 10px;
+        }
+        
+        .sports-category-card p {
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+        
+        /* Sports Tips Section */
+        .sports-tips {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tip-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .tip-card i {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .tip-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .tip-card p {
+            color: var(--gray-color);
+        }
+        
+        /* Featured Products Section */
+        .sports-featured {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .sports-banner h1 {
+                font-size: 32px;
+            }
+            
+            .sports-banner p {
+                font-size: 18px;
+            }
+            
+            .quiz-title {
+                font-size: 28px;
+            }
+            
+            .sports-quiz-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .sports-quiz-btn {
+                padding: 20px 15px;
+            }
+            
+            .sports-quiz-icon {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .sports-quiz-icon i {
+                font-size: 24px;
+            }
+            
+            .sports-quiz-text {
+                font-size: 18px;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sports-categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .sports-quiz-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .sports-categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>MarketPlace</span>
+            </a>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search sports gear...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="header-icons">
+                <a href="user.html" id="userIcon"><i class="fas fa-user"></i></a>
+                <a href="#" id="wishlistIcon"><i class="fas fa-heart"></i></a>
+                <a href="#" id="cartIcon" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="clothing.html">Clothing & Fashion</a></li>
+                    <li><a href="electronics.html">Electronics</a></li>
+                    <li><a href="home-garden.html">Home & Garden</a></li>
+                    <li><a href="beauty.html">Beauty & Health</a></li>
+                    <li><a href="sports.html" class="active">Sports & Outdoors</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sports Banner -->
+    <section class="sports-banner">
+        <div class="container">
+            <h1>Sports & Outdoors</h1>
+            <p>Gear up for your next adventure with premium sports equipment</p>
+            <a href="#sports-quiz" class="btn" style="background: var(--accent-color); margin-top: 20px;">Find Your Gear</a>
+        </div>
+    </section>
+
+    <!-- Sports Quiz Section -->
+    <section class="sports-quiz-section" id="sports-quiz">
+        <div class="container">
+            <div class="quiz-header">
+                <h2 class="quiz-title">Find Your Perfect Sports Gear</h2>
+                <p class="quiz-subtitle">Click your favorite activity to see personalized recommendations</p>
+            </div>
+            
+            <div class="sports-quiz-buttons">
+                <button class="sports-quiz-btn" data-activity="running">
+                    <div class="sports-quiz-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <span class="sports-quiz-text">Running</span>
+                    <span class="sports-quiz-desc">Shoes & accessories</span>
+                </button>
+                
+                <button class="sports-quiz-btn" data-activity="fitness">
+                    <div class="sports-quiz-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <span class="sports-quiz-text">Fitness</span>
+                    <span class="sports-quiz-desc">Weights & equipment</span>
+                </button>
+                
+                <button class="sports-quiz-btn" data-activity="outdoor">
+                    <div class="sports-quiz-icon">
+                        <i class="fas fa-hiking"></i>
+                    </div>
+                    <span class="sports-quiz-text">Outdoor</span>
+                    <span class="sports-quiz-desc">Hiking & camping</span>
+                </button>
+                
+                <button class="sports-quiz-btn" data-activity="water">
+                    <div class="sports-quiz-icon">
+                        <i class="fas fa-swimmer"></i>
+                    </div>
+                    <span class="sports-quiz-text">Water Sports</span>
+                    <span class="sports-quiz-desc">Swimming & surfing</span>
+                </button>
+                
+                <button class="sports-quiz-btn" data-activity="yoga">
+                    <div class="sports-quiz-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <span class="sports-quiz-text">Yoga</span>
+                    <span class="sports-quiz-desc">Mats & accessories</span>
+                </button>
+                
+                <button class="sports-quiz-btn" data-activity="cycling">
+                    <div class="sports-quiz-icon">
+                        <i class="fas fa-bicycle"></i>
+                    </div>
+                    <span class="sports-quiz-text">Cycling</span>
+                    <span class="sports-quiz-desc">Bikes & gear</span>
+                </button>
+            </div>
+            
+            <div class="quiz-results" id="quizResults">
+                <h3 class="results-title">Recommended Gear for <span id="activityName">Your Activity</span></h3>
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Results will appear here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Categories -->
+    <section class="sports-categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="sports-categories-grid">
+                <a href="#" class="sports-category-card">
+                    <div class="sports-category-icon">
+                        <i class="fas fa-biking"></i>
+                    </div>
+                    <h3>Cycling</h3>
+                    <p>Bikes, helmets & accessories</p>
+                </a>
+                
+                <a href="#" class="sports-category-card">
+                    <div class="sports-category-icon">
+                        <i class="fas fa-hiking"></i>
+                    </div>
+                    <h3>Hiking</h3>
+                    <p>Backpacks, boots & gear</p>
+                </a>
+                
+                <a href="#" class="sports-category-card">
+                    <div class="sports-category-icon">
+                        <i class="fas fa-swimmer"></i>
+                    </div>
+                    <h3>Water Sports</h3>
+                    <p>Swimming, surfing & diving</p>
+                </a>
+                
+                <a href="#" class="sports-category-card">
+                    <div class="sports-category-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Fitness</h3>
+                    <p>Weights, mats & equipment</p>
+                </a>
+                
+                <a href="#" class="sports-category-card">
+                    <div class="sports-category-icon">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <h3>Team Sports</h3>
+                    <p>Basketball, soccer & more</p>
+                </a>
+                
+                <a href="#" class="sports-category-card">
+                    <div class="sports-category-icon">
+                        <i class="fas fa-campground"></i>
+                    </div>
+                    <h3>Camping</h3>
+                    <p>Tents, sleeping bags & gear</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Sports Products -->
+    <section class="sports-featured">
+        <div class="container">
+            <h2 class="section-title">Featured Sports Equipment</h2>
+            <div class="products-grid" id="sportsProductsGrid">
+                <!-- Sports products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Tips Section -->
+    <section class="sports-tips">
+        <div class="container">
+            <h2 class="section-title">Sports Tips & Safety</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-helmet-safety"></i>
+                    <h3>Wear Protective Gear</h3>
+                    <p>Always use appropriate safety equipment for your sport to prevent injuries.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>Sun Protection</h3>
+                    <p>Use sunscreen and protective clothing for outdoor activities to avoid sun damage.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <i class="fas fa-tint"></i>
+                    <h3>Stay Hydrated</h3>
+                    <p>Drink plenty of water before, during, and after exercise to maintain performance.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <i class="fas fa-shoe-prints"></i>
+                    <h3>Proper Footwear</h3>
+                    <p>Choose shoes designed for your specific activity to support and protect your feet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>MarketPlace Sports</h3>
+                    <p>Quality gear for every sport and adventure. Your one-stop shop for all sports equipment.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Sports Categories</h3>
+                    <ul>
+                        <li><a href="#">Team Sports</a></li>
+                        <li><a href="#">Outdoor Adventures</a></li>
+                        <li><a href="#">Fitness Equipment</a></li>
+                        <li><a href="#">Water Sports</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Size Guides</a></li>
+                        <li><a href="#">Assembly Instructions</a></li>
+                        <li><a href="#">Safety Information</a></li>
+                        <li><a href="#">Warranty & Returns</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Sports Street, City</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                    <p><i class="fas fa-envelope"></i> sports@marketplace.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MarketPlace. All rights reserved. | Always follow safety guidelines when using sports equipment.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h3>Your Shopping Cart</h3>
+                <button class="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="products.js"></script>
+    <script>
+        // Load sports products
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load all sports products in main grid
+            const sportsProducts = getProductsByCategory('sports');
+            const productsGrid = document.getElementById('sportsProductsGrid');
+            
+            sportsProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Initialize sports quiz
+            initSportsQuiz();
+        });
+        
+        // Sports Quiz Functionality
+        function initSportsQuiz() {
+            const sportsQuizButtons = document.querySelectorAll('.sports-quiz-btn');
+            const quizResults = document.getElementById('quizResults');
+            const activityName = document.getElementById('activityName');
+            const resultsGrid = document.getElementById('resultsGrid');
+            
+            // Sports gear recommendations
+            const sportsGearRecommendations = {
+                'running': {
+                    name: 'Running',
+                    description: 'Essential gear for runners of all levels',
+                    products: [47, 46, 48] // Running Shoes, Hiking Backpack, Yoga Set
+                },
+                'fitness': {
+                    name: 'Fitness',
+                    description: 'Equipment for home and gym workouts',
+                    products: [49, 48, 44] // Dumbbell Set, Yoga Set, Basketball
+                },
+                'outdoor': {
+                    name: 'Outdoor Adventures',
+                    description: 'Gear for hiking, camping, and exploration',
+                    products: [42, 46, 41] // Camping Tent, Hiking Backpack, Mountain Bike
+                },
+                'water': {
+                    name: 'Water Sports',
+                    description: 'Equipment for swimming, surfing, and water activities',
+                    products: [50, 43, 48] // Surfboard, Fishing Rod, Yoga Set
+                },
+                'yoga': {
+                    name: 'Yoga',
+                    description: 'Mats, blocks, and accessories for yoga practice',
+                    products: [48, 49, 47] // Yoga Set, Dumbbell Set, Running Shoes
+                },
+                'cycling': {
+                    name: 'Cycling',
+                    description: 'Bikes, helmets, and cycling accessories',
+                    products: [41, 46, 49] // Mountain Bike, Hiking Backpack, Dumbbell Set
+                }
+            };
+            
+            // Add click event to each quiz button
+            sportsQuizButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const activity = this.dataset.activity;
+                    const recommendation = sportsGearRecommendations[activity];
+                    
+                    // Update activity name display
+                    activityName.textContent = recommendation.name;
+                    
+                    // Remove active class from all buttons
+                    sportsQuizButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Show results section
+                    quizResults.style.display = 'block';
+                    
+                    // Clear previous results
+                    resultsGrid.innerHTML = '';
+                    
+                    // Get products for selected activity
+                    recommendation.products.forEach(productId => {
+                        const product = products.find(p => p.id === productId);
+                        if (product) {
+                            const productCard = createResultProductCard(product);
+                            resultsGrid.appendChild(productCard);
+                        }
+                    });
+                    
+                    // Smooth scroll to results
+                    quizResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
+        
+        // Create result product card for quiz results
+        function createResultProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'result-product';
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}">
+                <div class="result-product-info">
+                    <h4 class="result-product-title">${product.name}</h4>
+                    <div class="product-rating">
+                        ${getStarRating(product.rating)}
+                        <span>(${product.rating})</span>
+                    </div>
+                    <div class="result-product-price">$${product.price.toFixed(2)}</div>
+                    <button class="add-to-cart-btn" data-id="${product.id}">
+                        Add to Cart
+                    </button>
+                </div>
+            `;
+            
+            // Add event listener to add-to-cart button
+            card.querySelector('.add-to-cart-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                const productId = parseInt(e.target.dataset.id);
+                addToCart(productId);
+                showNotification(`${product.name} added to cart!`);
+            });
+            
+            return card;
+        }
+        
+        // Get star rating HTML (reusing from script.js)
+        function getStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars + 1 && hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return stars;
+        }
+    </script>
+</body>
+</html>

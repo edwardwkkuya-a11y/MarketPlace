@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty & Health - MarketPlace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets.css">
+    <style>
+        .beauty-banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: var(--border-radius);
+        }
+        
+        .brands-section {
+            background-color: white;
+            padding: 40px 0;
+            margin: 40px 0;
+        }
+        
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .brand-logo {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>MarketPlace</span>
+            </a>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search beauty products...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="header-icons">
+                <a href="user.html" id="userIcon"><i class="fas fa-user"></i></a>
+                <a href="#" id="wishlistIcon"><i class="fas fa-heart"></i></a>
+                <a href="index.html#" id="cartIcon" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+        
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="clothing.html">Clothing & Fashion</a></li>
+                    <li><a href="electronics.html">Electronics</a></li>
+                    <li><a href="home-garden.html">Home & Garden</a></li>
+                    <li><a href="beauty.html" class="active">Beauty & Health</a></li>
+                    <li><a href="sports.html">Sports & Outdoors</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="beauty-banner">
+        <div class="container">
+            <h1>Beauty & Health</h1>
+            <p>Discover products for your wellness and beauty routine</p>
+        </div>
+    </section>
+<!-- Beauty Quiz Section -->
+<section class="quiz-section">
+    <div class="container">
+        <div class="quiz-header">
+            <h2 class="quiz-title">Find Your Perfect Skincare</h2>
+            <p class="quiz-subtitle">Click your skin type to see personalized recommendations</p>
+        </div>
+        
+        <div class="quiz-buttons">
+            <button class="quiz-btn" data-skin-type="dry">
+                <div class="quiz-btn-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <span class="quiz-btn-text">Dry Skin</span>
+                <span class="quiz-btn-desc">Needs extra hydration</span>
+            </button>
+            
+            <button class="quiz-btn" data-skin-type="oily">
+                <div class="quiz-btn-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <span class="quiz-btn-text">Oily Skin</span>
+                <span class="quiz-btn-desc">Needs oil control</span>
+            </button>
+            
+            <button class="quiz-btn" data-skin-type="sensitive">
+                <div class="quiz-btn-icon">
+                    <i class="fas fa-allergies"></i>
+                </div>
+                <span class="quiz-btn-text">Sensitive Skin</span>
+                <span class="quiz-btn-desc">Needs gentle care</span>
+            </button>
+            
+            <button class="quiz-btn" data-skin-type="combination">
+                <div class="quiz-btn-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <span class="quiz-btn-text">Combination</span>
+                <span class="quiz-btn-desc">Mix of dry and oily</span>
+            </button>
+            
+            <button class="quiz-btn" data-skin-type="normal">
+                <div class="quiz-btn-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <span class="quiz-btn-text">Normal Skin</span>
+                <span class="quiz-btn-desc">Balanced and healthy</span>
+            </button>
+            
+            <button class="quiz-btn" data-skin-type="aging">
+                <div class="quiz-btn-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <span class="quiz-btn-text">Aging Concern</span>
+                <span class="quiz-btn-desc">Anti-aging focus</span>
+            </button>
+        </div>
+        
+        <div class="quiz-results" id="quizResults">
+            <h3 class="results-title">Recommended Products for <span id="skinTypeName">Your Skin</span></h3>
+            <div class="results-grid" id="resultsGrid">
+                <!-- Results will appear here -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Quiz Section Styles */
+    .quiz-section {
+        padding: 60px 0;
+        background: linear-gradient(135deg, #f9f7ff 0%, #eef2ff 100%);
+        border-radius: 20px;
+        margin: 40px auto;
+        max-width: 1200px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    
+    .quiz-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .quiz-title {
+        font-size: 36px;
+        color: #4f46e5;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+    
+    .quiz-subtitle {
+        font-size: 18px;
+        color: #6b7280;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+    
+    .quiz-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+    
+    .quiz-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 25px 15px;
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .quiz-btn:hover {
+        transform: translateY(-5px);
+        border-color: #4f46e5;
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.1);
+    }
+    
+    .quiz-btn.active {
+        border-color: #4f46e5;
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        color: white;
+    }
+    
+    .quiz-btn.active .quiz-btn-icon i {
+        color: white;
+    }
+    
+    .quiz-btn.active .quiz-btn-text,
+    .quiz-btn.active .quiz-btn-desc {
+        color: white;
+    }
+    
+    .quiz-btn-icon {
+        width: 60px;
+        height: 60px;
+        background: #eef2ff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .quiz-btn:hover .quiz-btn-icon {
+        transform: scale(1.1);
+    }
+    
+    .quiz-btn-icon i {
+        font-size: 24px;
+        color: #4f46e5;
+    }
+    
+    .quiz-btn-text {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #1f2937;
+    }
+    
+    .quiz-btn-desc {
+        font-size: 14px;
+        color: #6b7280;
+    }
+    
+    .quiz-results {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        display: none;
+    }
+    
+    .results-title {
+        font-size: 24px;
+        color: #1f2937;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+    
+    .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .result-product {
+        background: #f9fafb;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+    
+    .result-product:hover {
+        transform: translateY(-5px);
+    }
+    
+    .result-product img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .result-product-info {
+        padding: 20px;
+    }
+    
+    .result-product-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #1f2937;
+    }
+    
+    .result-product-price {
+        font-size: 20px;
+        font-weight: 700;
+        color: #4f46e5;
+        margin-bottom: 15px;
+    }
+    
+    .add-to-cart-btn {
+        width: 100%;
+        padding: 10px;
+        background: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.3s ease;
+    }
+    
+    .add-to-cart-btn:hover {
+        background: #7c3aed;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .quiz-buttons {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .quiz-title {
+            font-size: 28px;
+        }
+        
+        .results-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    // Sample product data - you can replace with your actual products
+    const products = {
+        dry: [
+            {
+                id: 1,
+                name: "Intense Hydration Cream",
+                price: 29.99,
+                image: "https://media.istockphoto.com/id/1411043514/photo/a-close-up-view-of-an-unrecognizable-happy-beautiful-woman-taking-care-of-her-skin.jpg?s=612x612&w=0&k=20&c=PxtglVF_HX-1MI4v78P4QmaAQTDenvLS10YIeb51ddA=",
+                description: "Rich moisturizer for dry skin"
+            },
+            {
+                id: 2,
+                name: "Hyaluronic Acid Serum",
+                price: 34.99,
+                image: "https://media.istockphoto.com/id/1347067354/photo/young-beautiful-woman-with-closed-eyes-applying-face-serum-with-pipette.jpg?s=612x612&w=0&k=20&c=NBSdmgxhH-cAytFUdnJUM3_xawZRq66GjBoW7qcQAJI=",
+                description: "Deep hydration serum"
+            },
+            {
+                id: 3,
+                name: "Gentle Cleansing Oil",
+                price: 24.99,
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Moisturizing cleanser for dry skin"
+            }
+        ],
+        oily: [
+            {
+                id: 4,
+                name: "Oil-Control Moisturizer",
+                price: 27.99,
+                image: "https://media.istockphoto.com/id/2246798485/photo/topical-cream-application-on-palm.jpg?s=612x612&w=0&k=20&c=kZXFvaBJz-sIJ1cKmgU2pRr8Unzd2AbCyz3zU-3SCGY=",
+                description: "Lightweight, oil-free formula"
+            },
+            {
+                id: 5,
+                name: "Salicylic Acid Toner",
+                price: 19.99,
+                image: "https://media.istockphoto.com/id/1446484941/photo/salicylic-acid-in-a-bottle-chemical-ingredient-in-beauty-product.jpg?s=612x612&w=0&k=20&c=e_c28zdMRYN-Q5zPwkGuazLl-9W6mawKP-54vNKGwbg=",
+                description: "Controls excess oil and shine"
+            },
+            {
+                id: 6,
+                name: "Clay Face Mask",
+                price: 22.99,
+                image: "https://media.istockphoto.com/id/876178254/photo/beauty-procedure.jpg?s=612x612&w=0&k=20&c=a6ISfPMdXJfJFsy8WyxUAmaQtAuj0d_oi3z1pQIc0bU=",
+                description: "Purifies and mattifies skin"
+            }
+        ],
+        sensitive: [
+            {
+                id: 7,
+                name: "Calming Relief Cream",
+                price: 32.99,
+                image: "https://media.istockphoto.com/id/1471656521/photo/an-asian-woman-uses-cbd-cream-at-home.jpg?s=612x612&w=0&k=20&c=7-fSGGOl77bXnqrC9upMQftBVk9KGdsbY70wAxeZLF4=",
+                description: "Soothes irritated skin"
+            },
+            {
+                id: 8,
+                name: "Fragrance-Free Moisturizer",
+                price: 28.99,
+                image: "https://media.istockphoto.com/id/1422207664/photo/girl-applies-moisturizer-to-her-hands-on-a-white-background-with-dry-flower-petals-and-burlap.jpg?s=612x612&w=0&k=20&c=gpv3jsPe_XxkdSqxl_XJjpPq3Tlx2wz07iYesJD4DgI=",
+                description: "Gentle formula for sensitive skin"
+            },
+            {
+                id: 9,
+                name: "Mineral Sunscreen SPF 50",
+                price: 24.99,
+                image: "https://media.istockphoto.com/id/1321769979/vector/protection-cosmetic-products-design-sunscreen-and-sunbath.jpg?s=612x612&w=0&k=20&c=8yt8z9B4X1fZ7TXvR-bQwBzteKNHBSGyt6ACTMexW-0=",
+                description: "Physical sunscreen for sensitive skin"
+            }
+        ],
+        combination: [
+            {
+                id: 10,
+                name: "Balancing Gel Cream",
+                price: 26.99,
+                image: "https://media.istockphoto.com/id/1460771670/photo/orange-and-blue-cosmetic-bottles-without-label-in-the-middle-green-leaves.jpg?s=612x612&w=0&k=20&c=DOejzbHapTLy1Rc8c7W2mQbgsRk2UHoER9kBw6inFYE=",
+                description: "Hydrates dry areas, controls oil"
+            },
+            {
+                id: 11,
+                name: "Exfoliating Treatment",
+                price: 31.99,
+                image: "https://media.istockphoto.com/id/490216372/photo/spa-woman-brunette-getting-a-salt-scrub-beauty-treatment.jpg?s=612x612&w=0&k=20&c=HFpspzaCfn5uyQdrU5tFDv_Ach6W8xU-TVQlL00qpNs=",
+                description: "Gentle exfoliation for combination skin"
+            },
+            {
+                id: 12,
+                name: "Matte Primer",
+                price: 21.99,
+                image: "https://media.istockphoto.com/id/1288887899/photo/woman-applying-powder-foundation-with-brush-natural-look-make-up-perfect-face-skin-tone.jpg?s=612x612&w=0&k=20&c=o6bG9kTrPCukmxtHuZKzjXh37TBpbeiyfLrvEkmNslc=",
+                description: "Controls shine in T-zone"
+            }
+        ],
+        normal: [
+            {
+                id: 13,
+                name: "Daily Moisturizer",
+                price: 23.99,
+                image: "https://media.istockphoto.com/id/1210923013/photo/young-beautiful-woman-using-skin-face-cream-lotion.jpg?s=612x612&w=0&k=20&c=EZeHpoQNDAZTZ-Hq0SEMinPCf5BgHopTD9ETzk6DlgA=",
+                description: "Lightweight daily hydration"
+            },
+            {
+                id: 14,
+                name: "Vitamin C Serum",
+                price: 35.99,
+                image: "https://media.istockphoto.com/id/1406666778/photo/female-face-and-dropper-with-moisturizing-serum-close-up-on-a-gray-background.jpg?s=612x612&w=0&k=20&c=0Iky5Seodr0-tJkCdPd2aDGrf74TwyhPbYCtY2CrbQQ=",
+                description: "Brightens and evens skin tone"
+            },
+            {
+                id: 15,
+                name: "Gentle Foaming Cleanser",
+                price: 18.99,
+                image: "https://media.istockphoto.com/id/1166372365/photo/face-cleanser-on-female-hand-and-cosmetics-foam-pump-container-white-blurred-background.jpg?s=612x612&w=0&k=20&c=6zCdc6Cj8M2leOWmof9mPzNrALAG3dt9L_d1qzA9u20=",
+                description: "Maintains skin's natural balance"
+            }
+        ],
+        aging: [
+            {
+                id: 16,
+                name: "Retinol Night Cream",
+                price: 45.99,
+                image: "https://media.istockphoto.com/id/1389146537/photo/push-dispenser-liquid-facial-fluid-gel-squeezed-out-to-hand.jpg?s=612x612&w=0&k=20&c=VrpRFFQrpnqLFBmgut77ymZDFmIx7A79yr53IyHaf4I=",
+                description: "Reduces fine lines and wrinkles"
+            },
+            {
+                id: 17,
+                name: "Firming Eye Cream",
+                price: 39.99,
+                image: "https://media.istockphoto.com/id/75407872/photo/woman-applying-moisturiser.jpg?s=612x612&w=0&k=20&c=mqRvvyqSZowki_0l8eCSpgstU4sICPdbJBGzDmk9Vdo=",
+                description: "Targets under-eye aging"
+            },
+            {
+                id: 18,
+                name: "Peptide Serum",
+                price: 42.99,
+                image: "https://media.istockphoto.com/id/2155195912/photo/pipette-with-a-drop-of-serum.jpg?s=612x612&w=0&k=20&c=QarAcn0cMzJQ7hwstsB_8lubjMXZD83OLa7ZfI3RdLg=",
+                description: "Boosts collagen production"
+            }
+        ]
+    };
+    
+    // Initialize quiz
+    document.addEventListener('DOMContentLoaded', function() {
+        const quizButtons = document.querySelectorAll('.quiz-btn');
+        const quizResults = document.getElementById('quizResults');
+        const skinTypeName = document.getElementById('skinTypeName');
+        const resultsGrid = document.getElementById('resultsGrid');
+        
+        quizButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const skinType = this.getAttribute('data-skin-type');
+                
+                // Update skin type display name
+                skinTypeName.textContent = this.querySelector('.quiz-btn-text').textContent;
+                
+                // Remove active class from all buttons
+                quizButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Show results section
+                quizResults.style.display = 'block';
+                
+                // Clear previous results
+                resultsGrid.innerHTML = '';
+                
+                // Get products for selected skin type
+                const skinTypeProducts = products[skinType] || [];
+                
+                // Display products
+                skinTypeProducts.forEach(product => {
+                    const productElement = document.createElement('div');
+                    productElement.className = 'result-product';
+                    productElement.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="result-product-info">
+                            <h4 class="result-product-title">${product.name}</h4>
+                            <p style="color: #6b7280; font-size: 14px; margin-bottom: 10px;">${product.description}</p>
+                            <div class="result-product-price">$${product.price.toFixed(2)}</div>
+                            <button class="add-to-cart-btn" data-id="${product.id}">Add to Cart</button>
+                        </div>
+                    `;
+                    resultsGrid.appendChild(productElement);
+                });
+                
+                // Smooth scroll to results
+                quizResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        
+        // Add to cart functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('add-to-cart-btn')) {
+                const productId = e.target.getAttribute('data-id');
+                alert(`Product ${productId} added to cart!`);
+                // In a real app, you would add to shopping cart here
+            }
+        });
+    });
+</script>
+
+
+    <section class="beauty-tips">
+        <div class="container">
+            <h2 class="section-title">Beauty Tips & Advice</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>Sun Protection</h3>
+                    <p>Always wear SPF, even on cloudy days.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-tint"></i>
+                    <h3>Stay Hydrated</h3>
+                    <p>Drink plenty of water for glowing skin.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-bed"></i>
+                    <h3>Get Enough Sleep</h3>
+                    <p>Beauty sleep is real - aim for 7-9 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>MarketPlace Beauty</h3>
+                    <p>Your destination for beauty and wellness.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Beauty Categories</h3>
+                    <ul>
+                        <li><a href="#">Skincare</a></li>
+                        <li><a href="#">Makeup</a></li>
+                        <li><a href="#">Hair Care</a></li>
+                        <li><a href="#">Fragrances</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Health & Wellness</h3>
+                    <ul>
+                        <li><a href="#">Vitamins</a></li>
+                        <li><a href="#">Fitness</a></li>
+                        <li><a href="#">Personal Care</a></li>
+                        <li><a href="#">Wellness Devices</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MarketPlace. All rights reserved. | Beauty products are for external use only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h3>Your Shopping Cart</h3>
+                <button class="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="products.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const beautyProducts = getProductsByCategory('beauty');
+            const productsGrid = document.getElementById('beautyProductsGrid');
+            
+            beautyProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Quiz button functionality
+            document.querySelector('.quiz-btn').addEventListener('click', () => {
+                alert('In a full implementation, this would launch a skin type quiz!');
+            });
+        });
+    </script>
+</body>
+</html>
+</body>
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col

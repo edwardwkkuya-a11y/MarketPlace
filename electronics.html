@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronics - MarketPlace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>MarketPlace</span>
+            </a>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search electronics...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="header-icons">
+                <a href="user.html" id="userIcon"><i class="fas fa-user"></i></a>
+                <a href="#" id="wishlistIcon"><i class="fas fa-heart"></i></a>
+                <a href="#" id="cartIcon" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+        
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="clothing.html">Clothing & Fashion</a></li>
+                    <li><a href="electronics.html" class="active">Electronics</a></li>
+                    <li><a href="home-garden.html">Home & Garden</a></li>
+                    <li><a href="beauty.html">Beauty & Health</a></li>
+                    <li><a href="sports.html">Sports & Outdoors</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="category-banner" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://media.istockphoto.com/id/2154614902/photo/smartphone-testing.jpg?s=612x612&w=0&k=20&c=Q83qluMnCbd7Y5rrkbX1LVpTeAVQrztXoo7FkVEEEKg='); background-size: cover;">
+        <div class="container">
+            <h1>Electronics & Gadgets</h1>
+            <p>Latest technology and innovative gadgets</p>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            
+            <div class="products-grid" id="electronicsProductsGrid">
+                <!-- Electronics products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>MarketPlace</h3>
+                    <p>Your one-stop shop for electronics and gadgets.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Electronics Categories</h3>
+                    <ul>
+                        <li><a href="#">Smartphones</a></li>
+                        <li><a href="#">Laptops</a></li>
+                        <li><a href="#">Audio Devices</a></li>
+                        <li><a href="#">Smart Home</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Warranty</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MarketPlace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h3>Your Shopping Cart</h3>
+                <button class="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="products.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const electronicsProducts = getProductsByCategory('electronics');
+            const productsGrid = document.getElementById('electronicsProductsGrid');
+            
+            electronicsProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    const filter = button.dataset.filter;
+                    
+                    // Filter products (simplified example)
+                    if (filter === 'all') {
+                        productsGrid.innerHTML = '';
+                        electronicsProducts.forEach(product => {
+                            const productCard = createProductCard(product);
+                            productsGrid.appendChild(productCard);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

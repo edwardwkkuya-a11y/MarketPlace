@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Quiz - Test Your Knowledge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets.css">
+    <style>
+        /* Quiz Page Specific Styles */
+        .quiz-hero {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: var(--border-radius);
+        }
+        
+        .quiz-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Category Selection */
+        .category-selection {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .category-card {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .category-card.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: var(--primary-color);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .category-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .category-card p {
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+        
+        /* Quiz Container */
+        .quiz-container {
+            padding: 60px 0;
+            background: #f8fafc;
+            min-height: 500px;
+        }
+        
+        .quiz-box {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .quiz-category {
+            font-size: 20px;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-bar {
+            width: 200px;
+            height: 8px;
+            background: var(--light-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .question-counter {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .quiz-question {
+            font-size: 24px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .quiz-option {
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            font-size: 18px;
+            position: relative;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background: #f8fafc;
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background: #e0f2fe;
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--success-color);
+            background: #d1fae5;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: var(--danger-color);
+            background: #fee2e2;
+        }
+        
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: var(--light-color);
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: 600;
+        }
+        
+        .quiz-option.selected .option-letter {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .quiz-btn {
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .quiz-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .quiz-btn:disabled {
+            background: var(--gray-color);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .quiz-btn.secondary {
+            background: var(--light-color);
+            color: var(--dark-color);
+        }
+        
+        .quiz-btn.secondary:hover {
+            background: #e2e8f0;
+        }
+        
+        /* Results Section */
+        .quiz-results {
+            padding: 60px 0;
+            background: white;
+            display: none;
+        }
+        
+        .results-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .results-icon {
+            font-size: 80px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .results-score {
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .results-message {
+            font-size: 24px;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+        }
+        
+        .results-details {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .results-details h3 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-color);
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .category-result {
+            font-weight: 600;
+        }
+        
+        .score-result {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .quiz-hero h1 {
+                font-size: 36px;
+            }
+            
+            .quiz-box {
+                padding: 20px;
+            }
+            
+            .quiz-question {
+                font-size: 20px;
+            }
+            
+            .quiz-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .progress-bar {
+                width: 100%;
+            }
+            
+            .quiz-option {
+                padding: 15px;
+                font-size: 16px;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quiz-hero h1 {
+                font-size: 28px;
+            }
+            
+            .quiz-hero p {
+                font-size: 16px;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .quiz-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Knowledge Quiz</span>
+            </a>
+            
+            <div class="header-icons">
+                <a href="index.html" id="homeIcon"><i class="fas fa-home"></i></a>
+                <span id="scoreDisplay" style="color: var(--accent-color); font-weight: 600;">Score: 0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="quiz-hero">
+        <div class="container">
+            <h1>We love Education!</h1>
+            <h1>Test Your Knowledge</h1>
+            <p>Challenge yourself with 100 questions across 10 different categories. Each category has 10 questions to test your expertise.</p>
+            <button class="btn" id="startQuizBtn" style="background: var(--accent-color);">Start Quiz</button>
+        </div>
+    </section>
+
+    <!-- Category Selection -->
+    <section class="category-selection" id="categorySelection">
+        <div class="container">
+            <h2 class="section-title">Select Categories</h2>
+            <p class="section-subtitle" style="text-align: center; margin-bottom: 30px; color: var(--gray-color);">
+                Choose the categories you want to be quizzed on. You can select multiple categories.
+            </p>
+            
+            <div class="category-grid" id="categoryGrid">
+                <!-- Categories will be loaded here -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn" id="startSelectedQuizBtn" style="display: none;">Start Quiz with Selected Categories</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Container -->
+    <section class="quiz-container" id="quizContainer" style="display: none;">
+        <div class="container">
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-header">
+                    <div class="quiz-category" id="currentCategory">Category: Electronics</div>
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="question-counter" id="questionCounter">Question 1/10</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" id="quizQuestion">
+                    Loading question...
+                </div>
+                
+                <div class="quiz-options" id="quizOptions">
+                    <!-- Options will be loaded here -->
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="quiz-btn secondary" id="prevQuestionBtn" disabled>Previous</button>
+                    <button class="quiz-btn" id="nextQuestionBtn">Next Question</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="quiz-results" id="quizResults">
+        <div class="container">
+            <div class="results-box" id="resultsBox">
+                <div class="results-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="results-score" id="finalScore">0/100</div>
+                <div class="results-message" id="resultsMessage">Good Job!</div>
+                <button class="btn" id="playAgainBtn" style="background: var(--accent-color); margin-bottom: 20px;">Play Again</button>
+                <button class="btn secondary" id="viewAnswersBtn">View Answers</button>
+                
+                <div class="results-details">
+                    <h3>Category Breakdown</h3>
+                    <div id="categoryBreakdown">
+                        <!-- Category results will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Knowledge Quiz</h3>
+                    <p>Test your knowledge across 10 different categories with 100 challenging questions.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="quiz.html">Quiz</a></li>
+                        <li><a href="#">Leaderboard</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#electronics">Electronics</a></li>
+                        <li><a href="#animals">Animals</a></li>
+                        <li><a href="#history">History</a></li>
+                        <li><a href="#science">Science</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Knowledge Quiz. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz Data - 10 categories, each with 10 questions
+        const quizData = {
+            electronics: {
+                name: "Electronics",
+                icon: "fas fa-microchip",
+                description: "Test your knowledge of electronic devices and components",
+                questions: [
+                    {
+                        question: "What does LED stand for?",
+                        options: [
+                            "Light Emitting Diode",
+                            "Light Energy Display",
+                            "Laser Emitting Device",
+                            "Low Energy Detector"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which of these is NOT a type of semiconductor?",
+                        options: [
+                            "Silicon",
+                            "Germanium",
+                            "Copper",
+                            "Gallium Arsenide"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "What does CPU stand for in computing?",
+                        options: [
+                            "Central Processing Unit",
+                            "Computer Processing Unit",
+                            "Central Program Unit",
+                            "Control Processing Unit"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which electronic component stores electrical charge?",
+                        options: [
+                            "Resistor",
+                            "Capacitor",
+                            "Transistor",
+                            "Diode"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What does USB stand for?",
+                        options: [
+                            "Universal Serial Bus",
+                            "United System Bus",
+                            "Universal System Board",
+                            "United Serial Board"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which company invented the first commercially successful microprocessor?",
+                        options: [
+                            "Intel",
+                            "AMD",
+                            "IBM",
+                            "Motorola"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "What is the main function of a transistor?",
+                        options: [
+                            "Store data",
+                            "Amplify or switch electrical signals",
+                            "Convert AC to DC",
+                            "Measure voltage"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which material is commonly used in photovoltaic cells for solar panels?",
+                        options: [
+                            "Silicon",
+                            "Carbon",
+                            "Aluminum",
+                            "Copper"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "What does LCD stand for?",
+                        options: [
+                            "Liquid Crystal Display",
+                            "Light Crystal Device",
+                            "Laser Color Display",
+                            "Liquid Color Display"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which electronic component allows current to flow in only one direction?",
+                        options: [
+                            "Resistor",
+                            "Capacitor",
+                            "Diode",
+                            "Transistor"
+                        ],
+                        correct: 2
+                    }
+                ]
+            },
+            animals: {
+                name: "Animals",
+                icon: "fas fa-paw",
+                description: "Test your knowledge of the animal kingdom",
+                questions: [
+                    {
+                        question: "What is the largest mammal in the world?",
+                        options: [
+                            "African Elephant",
+                            "Blue Whale",
+                            "Giraffe",
+                            "Polar Bear"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which animal is known as the 'ship of the desert'?",
+                        options: [
+                            "Camel",
+                            "Horse",
+                            "Elephant",
+                            "Donkey"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "How many legs does a spider have?",
+                        options: [
+                            "6",
+                            "8",
+                            "10",
+                            "12"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which is the only mammal that can fly?",
+                        options: [
+                            "Bat",
+                            "Flying Squirrel",
+                            "Colugo",
+                            "Sugar Glider"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "What is the fastest land animal?",
+                        options: [
+                            "Cheetah",
+                            "Pronghorn Antelope",
+                            "Lion",
+                            "Greyhound"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which bird has the largest wingspan?",
+                        options: [
+                            "Albatross",
+                            "Eagle",
+                            "Condor",
+                            "Pelican"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "What is a group of lions called?",
+                        options: [
+                            "Herd",
+                            "Pack",
+                            "Pride",
+                            "School"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Which animal can change its color to blend with surroundings?",
+                        options: [
+                            "Octopus",
+                            "Chameleon",
+                            "Cuttlefish",
+                            "All of the above"
+                        ],
+                        correct: 3
+                    },
+                    {
+                        question: "How many hearts does an octopus have?",
+                        options: [
+                            "1",
+                            "2",
+                            "3",
+                            "4"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "What is the only continent without reptiles or snakes?",
+                        options: [
+                            "Australia",
+                            "Antarctica",
+                            "Europe",
+                            "North America"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            history: {
+                name: "History",
+                icon: "fas fa-landmark",
+                description: "Test your knowledge of historical events and figures",
+                questions: [
+                    {
+                        question: "In which year did World War II end?",
+                        options: [
+                            "1943",
+                            "1944",
+                            "1945",
+                            "1946"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Who was the first president of the United States?",
+                        options: [
+                            "Thomas Jefferson",
+                            "George Washington",
+                            "Abraham Lincoln",
+                            "John Adams"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which ancient civilization built the pyramids?",
+                        options: [
+                            "Romans",
+                            "Greeks",
+                            "Egyptians",
+                            "Mayans"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Who painted the Mona Lisa?",
+                        options: [
+                            "Vincent van Gogh",
+                            "Leonardo da Vinci",
+                            "Pablo Picasso",
+                            "Michelangelo"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which empire was ruled by Genghis Khan?",
+                        options: [
+                            "Ottoman Empire",
+                            "Mongol Empire",
+                            "Roman Empire",
+                            "British Empire"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "In what year did the Titanic sink?",
+                        options: [
+                            "1905",
+                            "1912",
+                            "1918",
+                            "1923"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Who discovered penicillin?",
+                        options: [
+                            "Alexander Fleming",
+                            "Louis Pasteur",
+                            "Marie Curie",
+                            "Albert Einstein"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which war was fought between the North and South in the United States?",
+                        options: [
+                            "Revolutionary War",
+                            "Civil War",
+                            "World War I",
+                            "War of 1812"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Who was the first woman to win a Nobel Prize?",
+                        options: [
+                            "Marie Curie",
+                            "Rosalind Franklin",
+                            "Dorothy Hodgkin",
+                            "Barbara McClintock"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which ancient wonder was located in Babylon?",
+                        options: [
+                            "Great Pyramid",
+                            "Hanging Gardens",
+                            "Colossus of Rhodes",
+                            "Lighthouse of Alexandria"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            science: {
+                name: "Science",
+                icon: "fas fa-flask",
+                description: "Test your knowledge of scientific principles and discoveries",
+                questions: [
+                    {
+                        question: "What is the chemical symbol for gold?",
+                        options: [
+                            "Go",
+                            "Gd",
+                            "Au",
+                            "Ag"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Which planet is known as the Red Planet?",
+                        options: [
+                            "Venus",
+                            "Mars",
+                            "Jupiter",
+                            "Saturn"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the powerhouse of the cell?",
+                        options: [
+                            "Nucleus",
+                            "Mitochondria",
+                            "Ribosome",
+                            "Endoplasmic Reticulum"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What does DNA stand for?",
+                        options: [
+                            "Deoxyribonucleic Acid",
+                            "Dinucleic Acid",
+                            "Deoxyribose Nucleic Acid",
+                            "Deoxyribonucleotide Acid"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which gas do plants absorb during photosynthesis?",
+                        options: [
+                            "Oxygen",
+                            "Carbon Dioxide",
+                            "Nitrogen",
+                            "Hydrogen"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the hardest natural substance on Earth?",
+                        options: [
+                            "Gold",
+                            "Iron",
+                            "Diamond",
+                            "Platinum"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Who developed the theory of relativity?",
+                        options: [
+                            "Isaac Newton",
+                            "Albert Einstein",
+                            "Stephen Hawking",
+                            "Galileo Galilei"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the pH value of pure water?",
+                        options: [
+                            "5",
+                            "6",
+                            "7",
+                            "8"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "How many bones are in the adult human body?",
+                        options: [
+                            "196",
+                            "206",
+                            "216",
+                            "226"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which element has the atomic number 1?",
+                        options: [
+                            "Helium",
+                            "Hydrogen",
+                            "Oxygen",
+                            "Carbon"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            geography: {
+                name: "Geography",
+                icon: "fas fa-globe-americas",
+                description: "Test your knowledge of countries, capitals, and geographical features",
+                questions: [
+                    {
+                        question: "What is the capital of Australia?",
+                        options: [
+                            "Sydney",
+                            "Melbourne",
+                            "Canberra",
+                            "Perth"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Which is the longest river in the world?",
+                        options: [
+                            "Amazon",
+                            "Nile",
+                            "Yangtze",
+                            "Mississippi"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "In which country would you find the Great Barrier Reef?",
+                        options: [
+                            "Brazil",
+                            "Australia",
+                            "Mexico",
+                            "Philippines"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the smallest country in the world?",
+                        options: [
+                            "Monaco",
+                            "San Marino",
+                            "Vatican City",
+                            "Liechtenstein"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Which desert is the largest in the world?",
+                        options: [
+                            "Sahara",
+                            "Arabian",
+                            "Gobi",
+                            "Antarctic"
+                        ],
+                        correct: 3
+                    },
+                    {
+                        question: "Mount Everest is located in which mountain range?",
+                        options: [
+                            "Andes",
+                            "Alps",
+                            "Himalayas",
+                            "Rockies"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "What is the capital of Japan?",
+                        options: [
+                            "Seoul",
+                            "Beijing",
+                            "Tokyo",
+                            "Bangkok"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Which continent has the most countries?",
+                        options: [
+                            "Asia",
+                            "Africa",
+                            "Europe",
+                            "North America"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the largest ocean on Earth?",
+                        options: [
+                            "Atlantic",
+                            "Indian",
+                            "Arctic",
+                            "Pacific"
+                        ],
+                        correct: 3
+                    },
+                    {
+                        question: "Which country is both a continent and a country?",
+                        options: [
+                            "Russia",
+                            "United States",
+                            "Australia",
+                            "Brazil"
+                        ],
+                        correct: 2
+                    }
+                ]
+            },
+            literature: {
+                name: "Literature",
+                icon: "fas fa-book",
+                description: "Test your knowledge of famous books, authors, and literary terms",
+                questions: [
+                    {
+                        question: "Who wrote 'Romeo and Juliet'?",
+                        options: [
+                            "Charles Dickens",
+                            "William Shakespeare",
+                            "Jane Austen",
+                            "Mark Twain"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the name of the wizarding school in Harry Potter?",
+                        options: [
+                            "Hogwarts",
+                            "Beauxbatons",
+                            "Durmstrang",
+                            "Ilvermorny"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Who wrote 'Pride and Prejudice'?",
+                        options: [
+                            "Emily Brontë",
+                            "Charlotte Brontë",
+                            "Jane Austen",
+                            "Virginia Woolf"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "What is the sequel to 'The Hobbit'?",
+                        options: [
+                            "The Silmarillion",
+                            "The Lord of the Rings",
+                            "The Children of Húrin",
+                            "Unfinished Tales"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Who wrote '1984'?",
+                        options: [
+                            "Aldous Huxley",
+                            "George Orwell",
+                            "Ray Bradbury",
+                            "Kurt Vonnegut"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the longest novel ever written?",
+                        options: [
+                            "War and Peace",
+                            "In Search of Lost Time",
+                            "Les Misérables",
+                            "Ulysses"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Who is the author of 'The Great Gatsby'?",
+                        options: [
+                            "Ernest Hemingway",
+                            "F. Scott Fitzgerald",
+                            "John Steinbeck",
+                            "William Faulkner"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which Shakespeare play features the characters Rosencrantz and Guildenstern?",
+                        options: [
+                            "Macbeth",
+                            "Hamlet",
+                            "King Lear",
+                            "Othello"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Who wrote 'To Kill a Mockingbird'?",
+                        options: [
+                            "Harper Lee",
+                            "Truman Capote",
+                            "John Grisham",
+                            "Maya Angelou"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "What is the first book in J.R.R. Tolkien's 'The Lord of the Rings' series?",
+                        options: [
+                            "The Two Towers",
+                            "The Return of the King",
+                            "The Fellowship of the Ring",
+                            "The Hobbit"
+                        ],
+                        correct: 2
+                    }
+                ]
+            },
+            movies: {
+                name: "Movies",
+                icon: "fas fa-film",
+                description: "Test your knowledge of films, actors, and cinema history",
+                questions: [
+                    {
+                        question: "Which movie won the first Academy Award for Best Picture?",
+                        options: [
+                            "Wings",
+                            "All Quiet on the Western Front",
+                            "The Broadway Melody",
+                            "Cimarron"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Who directed 'The Godfather'?",
+                        options: [
+                            "Martin Scorsese",
+                            "Francis Ford Coppola",
+                            "Steven Spielberg",
+                            "Alfred Hitchcock"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which actor played Jack Dawson in 'Titanic'?",
+                        options: [
+                            "Brad Pitt",
+                            "Johnny Depp",
+                            "Leonardo DiCaprio",
+                            "Matt Damon"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "What is the highest-grossing film of all time?",
+                        options: [
+                            "Avatar",
+                            "Avengers: Endgame",
+                            "Titanic",
+                            "Star Wars: The Force Awakens"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which movie features the line, 'Here's looking at you, kid'?",
+                        options: [
+                            "Gone with the Wind",
+                            "Casablanca",
+                            "Citizen Kane",
+                            "The Maltese Falcon"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Who was the first animated character to receive a star on the Hollywood Walk of Fame?",
+                        options: [
+                            "Mickey Mouse",
+                            "Bugs Bunny",
+                            "Snow White",
+                            "Popeye"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which movie won 11 Oscars, tying with 'Titanic' and 'The Lord of the Rings: The Return of the King'?",
+                        options: [
+                            "Ben-Hur",
+                            "West Side Story",
+                            "The English Patient",
+                            "Slumdog Millionaire"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Who played the Joker in 'The Dark Knight'?",
+                        options: [
+                            "Jack Nicholson",
+                            "Heath Ledger",
+                            "Joaquin Phoenix",
+                            "Jared Leto"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which movie features the song 'My Heart Will Go On'?",
+                        options: [
+                            "The Bodyguard",
+                            "Titanic",
+                            "Ghost",
+                            "Pretty Woman"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What was the first full-length animated feature film?",
+                        options: [
+                            "Snow White and the Seven Dwarfs",
+                            "Bambi",
+                            "Fantasia",
+                            "Pinocchio"
+                        ],
+                        correct: 0
+                    }
+                ]
+            },
+            sports: {
+                name: "Sports",
+                icon: "fas fa-football-ball",
+                description: "Test your knowledge of sports, athletes, and championships",
+                questions: [
+                    {
+                        question: "How many players are on a soccer team?",
+                        options: [
+                            "9",
+                            "10",
+                            "11",
+                            "12"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Which country has won the most FIFA World Cup titles?",
+                        options: [
+                            "Germany",
+                            "Italy",
+                            "Brazil",
+                            "Argentina"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "In what year were the first modern Olympic Games held?",
+                        options: [
+                            "1886",
+                            "1896",
+                            "1900",
+                            "1904"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which tennis player has won the most Grand Slam titles?",
+                        options: [
+                            "Roger Federer",
+                            "Rafael Nadal",
+                            "Novak Djokovic",
+                            "Margaret Court"
+                        ],
+                        correct: 3
+                    },
+                    {
+                        question: "What is the diameter of a basketball hoop in inches?",
+                        options: [
+                            "16",
+                            "17",
+                            "18",
+                            "19"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Which boxer was known as 'The Greatest'?",
+                        options: [
+                            "Mike Tyson",
+                            "Muhammad Ali",
+                            "Joe Frazier",
+                            "George Foreman"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "How many points is a touchdown worth in American football?",
+                        options: [
+                            "5",
+                            "6",
+                            "7",
+                            "8"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which country invented cricket?",
+                        options: [
+                            "Australia",
+                            "India",
+                            "England",
+                            "South Africa"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "What is the maximum break in snooker?",
+                        options: [
+                            "100",
+                            "125",
+                            "147",
+                            "155"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Which sport is associated with Wimbledon?",
+                        options: [
+                            "Golf",
+                            "Tennis",
+                            "Cricket",
+                            "Rugby"
+                        ],
+                        correct: 1
+                    }
+                ]
+            },
+            music: {
+                name: "Music",
+                icon: "fas fa-music",
+                description: "Test your knowledge of music genres, artists, and instruments",
+                questions: [
+                    {
+                        question: "Which instrument has 88 keys?",
+                        options: [
+                            "Organ",
+                            "Harpsichord",
+                            "Piano",
+                            "Accordion"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Who is known as the 'King of Pop'?",
+                        options: [
+                            "Elvis Presley",
+                            "Michael Jackson",
+                            "Prince",
+                            "Madonna"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "How many strings does a standard guitar have?",
+                        options: [
+                            "4",
+                            "5",
+                            "6",
+                            "7"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Which band released the album 'Abbey Road'?",
+                        options: [
+                            "The Rolling Stones",
+                            "The Beatles",
+                            "The Who",
+                            "Led Zeppelin"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the highest female singing voice?",
+                        options: [
+                            "Alto",
+                            "Mezzo-soprano",
+                            "Soprano",
+                            "Contralto"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "Who composed the 'Moonlight Sonata'?",
+                        options: [
+                            "Wolfgang Amadeus Mozart",
+                            "Ludwig van Beethoven",
+                            "Johann Sebastian Bach",
+                            "Frédéric Chopin"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which musical instrument is played with a bow?",
+                        options: [
+                            "Guitar",
+                            "Piano",
+                            "Violin",
+                            "Trumpet"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "What genre of music originated in Jamaica?",
+                        options: [
+                            "Salsa",
+                            "Reggae",
+                            "Jazz",
+                            "Blues"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Who is the best-selling music artist of all time?",
+                        options: [
+                            "The Beatles",
+                            "Michael Jackson",
+                            "Elvis Presley",
+                            "Madonna"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "What is the national instrument of Scotland?",
+                        options: [
+                            "Bagpipes",
+                            "Harp",
+                            "Fiddle",
+                            "Accordion"
+                        ],
+                        correct: 0
+                    }
+                ]
+            },
+            technology: {
+                name: "Technology",
+                icon: "fas fa-laptop-code",
+                description: "Test your knowledge of computers, programming, and tech innovations",
+                questions: [
+                    {
+                        question: "What does HTML stand for?",
+                        options: [
+                            "Hyper Text Markup Language",
+                            "High Tech Modern Language",
+                            "Hyper Transfer Markup Language",
+                            "Home Tool Markup Language"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which company developed the Java programming language?",
+                        options: [
+                            "Microsoft",
+                            "Sun Microsystems",
+                            "IBM",
+                            "Apple"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What does VPN stand for?",
+                        options: [
+                            "Virtual Private Network",
+                            "Very Private Network",
+                            "Virtual Public Network",
+                            "Verified Private Network"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which year was the first iPhone released?",
+                        options: [
+                            "2005",
+                            "2006",
+                            "2007",
+                            "2008"
+                        ],
+                        correct: 2
+                    },
+                    {
+                        question: "What does RAM stand for?",
+                        options: [
+                            "Random Access Memory",
+                            "Read Access Memory",
+                            "Random Advanced Memory",
+                            "Rapid Access Memory"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Who is the founder of Microsoft?",
+                        options: [
+                            "Steve Jobs",
+                            "Bill Gates",
+                            "Mark Zuckerberg",
+                            "Larry Page"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What does AI stand for?",
+                        options: [
+                            "Automated Intelligence",
+                            "Artificial Intelligence",
+                            "Advanced Intelligence",
+                            "Automated Interaction"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which programming language is known for its use in data science?",
+                        options: [
+                            "Java",
+                            "Python",
+                            "C++",
+                            "Ruby"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What does URL stand for?",
+                        options: [
+                            "Universal Resource Locator",
+                            "Uniform Resource Locator",
+                            "Universal Reference Link",
+                            "Uniform Reference Link"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which company created the Android operating system?",
+                        options: [
+                            "Google",
+                            "Apple",
+                            "Microsoft",
+                            "Samsung"
+                        ],
+                        correct: 0
+                    }
+                ]
+            }
+        };
+
+        // Quiz State
+        let currentCategory = '';
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = {};
+        let selectedCategories = [];
+        let allQuestions = [];
+
+        // DOM Elements
+        const categorySelection = document.getElementById('categorySelection');
+        const quizContainer = document.getElementById('quizContainer');
+        const quizResults = document.getElementById('quizResults');
+        const categoryGrid = document.getElementById('categoryGrid');
+        const startQuizBtn = document.getElementById('startQuizBtn');
+        const startSelectedQuizBtn = document.getElementById('startSelectedQuizBtn');
+        const quizBox = document.getElementById('quizBox');
+        const currentCategoryElement = document.getElementById('currentCategory');
+        const progressFill = document.getElementById('progressFill');
+        const questionCounter = document.getElementById('questionCounter');
+        const quizQuestion = document.getElementById('quizQuestion');
+        const quizOptions = document.getElementById('quizOptions');
+        const prevQuestionBtn = document.getElementById('prevQuestionBtn');
+        const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+        const viewAnswersBtn = document.getElementById('viewAnswersBtn');
+        const finalScore = document.getElementById('finalScore');
+        const resultsMessage = document.getElementById('resultsMessage');
+        const categoryBreakdown = document.getElementById('categoryBreakdown');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+
+        // Initialize Quiz
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCategories();
+            setupEventListeners();
+        });
+
+        function loadCategories() {
+            categoryGrid.innerHTML = '';
+            
+            for (const [key, category] of Object.entries(quizData)) {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'category-card';
+                categoryCard.dataset.category = key;
+                
+                categoryCard.innerHTML = `
+                    <div class="category-icon">
+                        <i class="${category.icon}"></i>
+                    </div>
+                    <h3>${category.name}</h3>
+                    <p>${category.description}</p>
+                    <div class="questions-count">10 questions</div>
+                `;
+                
+                categoryCard.addEventListener('click', () => {
+                    categoryCard.classList.toggle('selected');
+                    const categoryKey = categoryCard.dataset.category;
+                    
+                    if (categoryCard.classList.contains('selected')) {
+                        selectedCategories.push(categoryKey);
+                    } else {
+                        selectedCategories = selectedCategories.filter(cat => cat !== categoryKey);
+                    }
+                    
+                    if (selectedCategories.length > 0) {
+                        startSelectedQuizBtn.style.display = 'inline-block';
+                    } else {
+                        startSelectedQuizBtn.style.display = 'none';
+                    }
+                });
+                
+                categoryGrid.appendChild(categoryCard);
+            }
+        }
+
+        function setupEventListeners() {
+            startQuizBtn.addEventListener('click', () => {
+                // Select all categories by default
+                selectedCategories = Object.keys(quizData);
+                document.querySelectorAll('.category-card').forEach(card => {
+                    card.classList.add('selected');
+                });
+                startSelectedQuizBtn.style.display = 'inline-block';
+            });
+
+            startSelectedQuizBtn.addEventListener('click', startQuiz);
+
+            prevQuestionBtn.addEventListener('click', () => {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    loadQuestion();
+                }
+            });
+
+            nextQuestionBtn.addEventListener('click', () => {
+                if (currentQuestion < allQuestions.length - 1) {
+                    currentQuestion++;
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            });
+
+            playAgainBtn.addEventListener('click', resetQuiz);
+            
+            viewAnswersBtn.addEventListener('click', showAnswers);
+        }
+
+        function startQuiz() {
+            // Combine questions from selected categories
+            allQuestions = [];
+            
+            selectedCategories.forEach(categoryKey => {
+                const category = quizData[categoryKey];
+                category.questions.forEach((question, index) => {
+                    allQuestions.push({
+                        ...question,
+                        category: category.name,
+                        categoryKey: categoryKey,
+                        questionNumber: index + 1
+                    });
+                });
+            });
+            
+            // Shuffle questions
+            shuffleArray(allQuestions);
+            
+            // Reset quiz state
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = {};
+            
+            // Show quiz container
+            categorySelection.style.display = 'none';
+            quizContainer.style.display = 'block';
+            quizResults.style.display = 'none';
+            
+            // Load first question
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = allQuestions[currentQuestion];
+            const totalQuestions = allQuestions.length;
+            
+            // Update header
+            currentCategoryElement.textContent = `Category: ${question.category}`;
+            questionCounter.textContent = `Question ${currentQuestion + 1}/${totalQuestions}`;
+            
+            // Update progress bar
+            const progressPercentage = ((currentQuestion + 1) / totalQuestions) * 100;
+            progressFill.style.width = `${progressPercentage}%`;
+            
+            // Update question
+            quizQuestion.textContent = question.question;
+            
+            // Update options
+            quizOptions.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option';
+                if (userAnswers[currentQuestion] !== undefined && userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                const optionLetter = String.fromCharCode(65 + index); // A, B, C, D
+                
+                optionElement.innerHTML = `
+                    <span class="option-letter">${optionLetter}</span>
+                    <span class="option-text">${option}</span>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                quizOptions.appendChild(optionElement);
+            });
+            
+            // Update navigation buttons
+            prevQuestionBtn.disabled = currentQuestion === 0;
+            nextQuestionBtn.textContent = currentQuestion === totalQuestions - 1 ? 'Finish Quiz' : 'Next Question';
+            
+            // Update score display
+            scoreDisplay.textContent = `Score: ${score}/${totalQuestions}`;
+        }
+
+        function selectOption(optionIndex) {
+            const question = allQuestions[currentQuestion];
+            
+            // Remove selected class from all options
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Add selected class to clicked option
+            const selectedOption = document.querySelectorAll('.quiz-option')[optionIndex];
+            selectedOption.classList.add('selected');
+            
+            // Check if answer is correct
+            const isCorrect = optionIndex === question.correct;
+            
+            // Store user's answer
+            userAnswers[currentQuestion] = optionIndex;
+            
+            // Update score if answer is correct and wasn't already answered
+            if (isCorrect && !question.answered) {
+                score++;
+                question.answered = true;
+            }
+            
+            // Update score display
+            const totalQuestions = allQuestions.length;
+            scoreDisplay.textContent = `Score: ${score}/${totalQuestions}`;
+            
+            // Show correct/incorrect feedback
+            if (isCorrect) {
+                selectedOption.classList.add('correct');
+            } else {
+                selectedOption.classList.add('incorrect');
+                // Highlight correct answer
+                document.querySelectorAll('.quiz-option')[question.correct].classList.add('correct');
+            }
+            
+            // Enable next question button
+            nextQuestionBtn.disabled = false;
+        }
+
+        function showResults() {
+            const totalQuestions = allQuestions.length;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            
+            // Update final score
+            finalScore.textContent = `${score}/${totalQuestions}`;
+            
+            // Update message based on score
+            let message = '';
+            if (percentage >= 90) message = 'Excellent! You\'re a genius! 🎉';
+            else if (percentage >= 70) message = 'Great job! You know your stuff! 👍';
+            else if (percentage >= 50) message = 'Good effort! Keep learning! 📚';
+            else message = 'Keep practicing! You\'ll get better! 💪';
+            
+            resultsMessage.textContent = message;
+            
+            // Generate category breakdown
+            categoryBreakdown.innerHTML = '';
+            const categoryScores = {};
+            
+            selectedCategories.forEach(categoryKey => {
+                categoryScores[categoryKey] = { correct: 0, total: 0 };
+            });
+            
+            // Calculate scores per category
+            allQuestions.forEach((question, index) => {
+                if (userAnswers[index] !== undefined && userAnswers[index] === question.correct) {
+                    categoryScores[question.categoryKey].correct++;
+                }
+                categoryScores[question.categoryKey].total++;
+            });
+            
+            // Display category breakdown
+            for (const [categoryKey, scores] of Object.entries(categoryScores)) {
+                const category = quizData[categoryKey];
+                const percentage = Math.round((scores.correct / scores.total) * 100);
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                resultItem.innerHTML = `
+                    <span class="category-result">${category.name}</span>
+                    <span class="score-result">${scores.correct}/${scores.total} (${percentage}%)</span>
+                `;
+                categoryBreakdown.appendChild(resultItem);
+            }
+            
+            // Show results section
+            quizContainer.style.display = 'none';
+            quizResults.style.display = 'block';
+        }
+
+        function showAnswers() {
+            let answersHTML = '<h3 style="margin-bottom: 20px;">Your Answers:</h3>';
+            
+            allQuestions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.correct;
+                const answerLetter = userAnswer !== undefined ? String.fromCharCode(65 + userAnswer) : 'Not answered';
+                const correctLetter = String.fromCharCode(65 + question.correct);
+                
+                answersHTML += `
+                    <div style="margin-bottom: 15px; padding: 15px; background: ${isCorrect ? '#d1fae5' : '#fee2e2'}; border-radius: 8px;">
+                        <strong>Q${index + 1}: ${question.question}</strong><br>
+                        <span style="color: ${isCorrect ? 'green' : 'red'}">
+                            Your answer: ${answerLetter}. ${question.options[userAnswer] || 'Not answered'}
+                        </span><br>
+                        <span style="color: green">
+                            Correct answer: ${correctLetter}. ${question.options[question.correct]}
+                        </span>
+                    </div>
+                `;
+            });
+            
+            // In a real implementation, you might want to show this in a modal
+            alert('In a full implementation, this would show all your answers. Here\'s a summary of your score.');
+        }
+
+        function resetQuiz() {
+            // Reset state
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = {};
+            selectedCategories = [];
+            allQuestions = [];
+            
+            // Reset UI
+            categorySelection.style.display = 'block';
+            quizContainer.style.display = 'none';
+            quizResults.style.display = 'none';
+            
+            // Reset category selection
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            startSelectedQuizBtn.style.display = 'none';
+            scoreDisplay.textContent = 'Score: 0';
+        }
+
+        // Utility function to shuffle array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+    </script>
+</body>
+</html>
